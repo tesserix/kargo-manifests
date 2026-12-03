@@ -1,7 +1,7 @@
 ---
 # mark8ly's CI builds every service from the same commit, so every
-# `:sha-<12hex>` tag appears across all 7 image repos at roughly the
-# same time. We model that as a SINGLE Warehouse with 7 image
+# `:sha-<12hex>` tag appears across all 6 image repos at roughly the
+# same time. We model that as a SINGLE Warehouse with 6 image
 # subscriptions — Kargo emits one Freight when ANY subscription sees a
 # new tag, and that single Freight references the latest tags across
 # every service. The prod Stage promotes them as one bundle.
@@ -46,13 +46,6 @@ spec:
         discoveryLimit: 5
     - image:
         repoURL: ghcr.io/tesserix/mark8ly-onboarding
-        imageSelectionStrategy: NewestBuild
-        allowTagsRegexes:
-          - '^main-[a-f0-9]{7,12}$'
-        strictSemvers: false
-        discoveryLimit: 5
-    - image:
-        repoURL: ghcr.io/tesserix/mark8ly-otto
         imageSelectionStrategy: NewestBuild
         allowTagsRegexes:
           - '^main-[a-f0-9]{7,12}$'

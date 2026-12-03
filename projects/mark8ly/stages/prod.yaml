@@ -152,21 +152,6 @@ spec:
                         - key: image.tag
                           value: ${{ imageFrom("ghcr.io/tesserix/mark8ly-onboarding").Tag }}
 
-        # ----- mark8ly-otto -----
-        - uses: argocd-update
-          retry:
-            timeout: 35m
-          config:
-            apps:
-              - name: mark8ly-otto
-                namespace: argocd
-                sources:
-                  - repoURL: ${{ vars.argocdRepo }}
-                    helm:
-                      images:
-                        - key: image.tag
-                          value: ${{ imageFrom("ghcr.io/tesserix/mark8ly-otto").Tag }}
-
         # ----- mark8ly-platform-api -----
         - uses: argocd-update
           retry:
