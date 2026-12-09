@@ -1,0 +1,1 @@
+Owner-approved GKE retirement including dedicated GrowthBook promotions, 2026-12-09. Historical manifests are outside the recursively reconciled projects tree. The Kargo ApplicationSet excludes projects/helivanta in tesserix-k8s.
